@@ -214,7 +214,6 @@ number)
 + The trend of the GDU of each week 
 + + Linear regression coeﬃcient (decimal number) 
 + + Change for the whole period in the trend (decimal number, GDU units) 
-43 
 + The trend of the HSU of each week 
 + + Linear regression coeﬃcient (decimal number) 
 + + Change for the whole period in the trend (decimal number, HSU units) 
@@ -238,6 +237,37 @@ also calculates the annual sums of precipitation, the average sum of the selecte
 and the coeﬃcient of the linear trend of these values. The scheme of calculation is in 
 following ﬁgure.
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/5.png?raw=true)
+## Input 
++ Copernicus ERA5-Land hourly data from 1979 to present, variable Total precipitation (NECDF ﬁles by years, selected area) 
++ Parameters of selected years: start year (integer), end year (integer). The algorithm calculates precipitation of each year between these years and the average 
+of rainfall from all these years. Average can be obtained in the case of 2 or more 
+calculated years. 
++ Parameters of a selected period of the year, start date: start month (integer), 
+start day (integer), end date: end month (integer), end day (integer). Rainfall 
+can be calculated for the whole year, growing season, or other selected period. 
++ Parameter of units, oﬀered units: m, cm, mm 
+## Output 
+Geojson and Shapeﬁle (more ﬁles) - points with attributes: 
++ The annual sum of precipitation of each year (decimal number) 
++ The average annual sum of precipitation (decimal number) 
++ The trend of the annual rainfall 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, selected units) 
++ The accumulated rainfall weekly of each year (decimal number) 
++ The average accumulated rainfall weekly (decimal number) 
++ The weekly rainfall of each year (decimal number) 
++ The average weekly rainfall (decimal number) 
++ The trend of the rainfall of each week 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, selected units) 
++ The accumulated rainfall monthly of each year (decimal number) 
++ The average accumulated rainfall monthly (decimal number) 
++ The monthly rainfall of each year (decimal number) 
++ The average monthly rainfall (decimal number) 
++ The trend of the rainfall of each month 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, selected units) 
+
 # Algorithm of calculating amounts of evapotranspiration during the year
 The calculation is almost the same as the calculation of precipitation. Daily evapotranspiration is calculated from hourly evapotranspiration. Then weekly and monthly 
 sums are calculated. Months correspond to months in the calendar, the weeks do not 
@@ -251,6 +281,38 @@ weekly evapotranspiration is calculated from weekly values and is used to provid
 the trend over the years. The algorithm also calculates the annual sum of evapotranspiration, the average of the selected years, and the coeﬃcient of the linear trend of 
 these values. The scheme of calculation is in following ﬁgure.
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/6.png?raw=true)
+## Input 
++ Copernicus ERA5-Land hourly data from 1979 to present, variable Evaporation 
+(NECDF ﬁles by years, selected area)
++ Parameters of selected years: start year (integer), end year (integer). The algorithm calculates the evapotranspiration of each year between these years and the 
+average of evapotranspiration from all these years. Average can be obtained in 
+the case of 2 or more calculated years. 
++ Parameters of a selected period of the year, start date: start month (integer), 
+start day (integer), end date: end month (integer), end day (integer). Evapotranspiration can be calculated for the whole year, growing season, or other selected 
+period. 
++ Parameter of units, oﬀered units: m, cm, mm 
+## Output 
+Geojson and Shapeﬁle (more ﬁles) - points with attributes: 
++ The annual sum of evapotranspiration of each year (decimal number) 
++ The average annual sum of evapotranspiration (decimal number) 
++ The trend of the annual evapotranspiration 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, selected units) 
++ The accumulated evapotranspiration weekly of each year (decimal number) 
++ The average accumulated evapotranspiration weekly (decimal number) 
++ The weekly evapotranspiration of each year (decimal number) 
++ The average weekly evapotranspiration (decimal number) 
++ The trend of the evapotranspiration of each week 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, selected units) 
++ The accumulated evapotranspiration monthly of each year (decimal number) 
++ The average accumulated evapotranspiration monthly (decimal number) 
++ The monthly evapotranspiration of each year (decimal number) 
++ The average monthly evapotranspiration (decimal number) 
++ The trend of the evapotranspiration of each month 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, selected units) 
+
 
 # Algorithm of calculating changes in water storage during the year
 Hourly change in water storage is calculated from the formula: hourly precipitation + hourly evapotranspiration (values of evapotranspiration are with the minus sign) - 
@@ -272,5 +334,50 @@ is in following ﬁgure.
 The algorithm also calculates precipitation, evapotranspiration, and runoﬀ information. The outputs are the same as the descriptive outputs of changes in storage 
 (more information about precipitation and evapotranspiration in previous chapters).
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/7-8.png?raw=true)
+## Input 
++ Copernicus ERA5-Land hourly data from 1979 to present, variables: 
++ Evaporation, Total precipitation, Runoﬀ (NECDF ﬁles by years, selected area)
++ Parameters of selected years: start year (integer), end year (integer). The algorithm calculates the changes in storage of each year between these years and the 
+average of the change in storage from all these years. Average can be obtained 
+in the case of 2 or more calculated years. 
++ Parameters of a selected period of the year, start date: start month (integer), 
+start day (integer), end date: end month (integer), end day (integer). Change 
+can be calculated for the whole year, growing season, or other selected period. 
++ Parameter of units, oﬀered units: m, cm, mm 
+## Output 
+Geojson and Shapeﬁle (more ﬁles) - points with attributes: 
++ The annual sums of changes in storage, precipitation, evapotranspiration, runoﬀ 
+of each year (decimal numbers) 
++ The average annual sums of changes in storage, precipitation, evapotranspiration, 
+runoﬀ (decimal numbers) 
++ The trend of the annual changes in storage, precipitation, evapotranspiration, 
+runoﬀ 
++ + Linear regression coeﬃcient (decimal numbers) 
++ + Change for the whole period in the trend (decimal numbers, selected units) 
++ The accumulated changes in storage, precipitation, evapotranspiration, runoﬀ of 
+each year (decimal numbers) 
++ The average accumulated changes in storage, precipitation, evapotranspiration, 
+runoﬀ weekly (decimal numbers) 
++ The weekly changes in storage, precipitation, evapotranspiration, runoﬀ of each 
+year (decimal numbers) 
++ The average weekly changes in storage, precipitation, evapotranspiration, runoﬀ 
+(decimal numbers) 
++ The trend of the changes in storage, precipitation, evapotranspiration, runoﬀ of 
+each week 
++ + Linear regression coeﬃcient (decimal numbers) 
++ + Change for the whole period in the trend (decimal numbers, selected units) 
++ The accumulated changes in storage, precipitation, evapotranspiration, runoﬀ 
+monthly of each year (decimal numbers) 
++ The average accumulated changes in storage, precipitation, evapotranspiration, 
+runoﬀ monthly (decimal numbers) 
++ The monthly changes in storage, precipitation, evapotranspiration, runoﬀ of each 
+year (decimal numbers) 
++ The average monthly changes in storage, precipitation, evapotranspiration, runoﬀ 
+(decimal numbers) 
++ The trend of the changes in storage, precipitation, evapotranspiration, runoﬀ of 
+each month 
++ + Linear regression coeﬃcient (decimal numbers) 
++ + Change for the whole period in the trend (decimal numbers, selected units) 
+
 
 
