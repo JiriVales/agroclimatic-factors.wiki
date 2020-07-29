@@ -1,0 +1,124 @@
+Pieces of information from my master thesis (Agroclimatic Factors of Pilsen Region).
+
+# Algorithm of calculating the frost-free period and the frost dates
+
+The minimum daily temperatures are a necessary variable for determining frost 
+dates. The daily minimum is determined to be the lowest value of the hourly temperatures each day. It is also possible to reduce the searching for the minimum temperature 
+of the day calculation to the time around sunrise, as usually the lowest daytime temperatures are just after sunrise.[7] The algorithm also allows us to request more hours 
+of frost per day to mark a day as the day of frost if we are only interested in more 
+hours of frost daily (one hour of frost is negligible for us). We search for the days where 
+the minimum is below 0°C. Subsequently the algorithm calculates the last freezing day 
+of each year for the spring period and the ﬁrst freezing day for the autumn period. 
+The spring period is set as a six-month period from the coldest month, the autumn 
+period as 6 months before the coldest month. For the sake of simplicity, the coldest 
+month is designated as January for the northern hemisphere and July for the southern 
+hemisphere, which is the central month of the meteorologist winter season.
+
+The hemisphere is determined from latitude. The resulting last spring frost date 
+and ﬁrst autumn frost date are calculated from the annual frost dates with a corresponding probability. The frost-free period is calculated as the period between the last and the ﬁrst frost date. Similarly, it is possible to calculate the dates for another 
+temperature threshold (for example for moderate freeze -2°C). 
+There are also occasional frosts in summer in some areas, therefore, by altering 
+the input parameters, it is possible to calculate more ﬁrst/last days of frost in a row as 
+the last/ﬁrst frost date. The last/ﬁrst frost date with deﬁned probability is calculated 
+from all selected years using the normal distribution. Standard deviation and mean 
+for the normal distribution is calculated from the frost dates of each year. Frost-free 
+period with deﬁned probability is calculated as the diﬀerence between these last/ﬁrst 
+frost dates. The scheme of the algorithm is in following ﬁgure.
+
+# Algorithm of calculating the last fall dates with required soil temperature
+The last fall date with required soil temperature is calculated from daily average tem- 
+peratures. Either the average can be calculated from all hours of the day or the cal- 
+culation can be simpliﬁed to a lower number of hours (soil temperatures do not have 
+signiﬁcant daily variability). We ﬁnd days that are during the fall period and where the 
+daily average is above a soil temperature threshold. Subsequently, the searched date 
+of each year is the last day of these days. The fall period is set as 6 months before the 
+coldest month. For the sake of simplicity, the coldest month is designated as January 
+for the northern hemisphere and July for the southern hemisphere, which is the central 
+month of the meteorologist winter season.
+
+The last fall date with deﬁned probability is calculated from all selected years using 
+the normal distribution. Standard deviation and mean for the normal distribution is 
+calculated from the last dates of each year. The scheme of the algorithm is in following 
+ﬁgure
+
+# Algorithm of calculating information about solar radiation during the year
+Daily solar radiation is obtained from the sum of hourly solar radiation. Subsequently, 
+weekly solar radiation is calculated from daily values. The weeks do not correspond to 
+the weeks in the calendar, but they are seven-day cycles from the beginning of the year 
+(or selected another start of the year, eg the start of the growing season). Solar radiation accumulated weekly is then calculated for each year a then there is also calculated 
+average value of year accumulation. The accumulated values give information on the 
+annual availability of solar radiation for crops. Average weekly radiation is calculated 
+from weekly values and is used to provide information on the likely amount of radiation 
+available during each week and the trend over the years. The algorithm also calculates 
+the annual radiation, the average of the selected years, and the coeﬃcient of the linear 
+trend of these values. The scheme of the algorithm is in following ﬁgure.
+
+# Growing degree units, heat stress units, number of growing days, number of days with optimal temperatures for growing
+First, the daily temperature average and the daily temperature maximum are calculated from the hourly temperatures. To calculate the HSU, the calculated daily 
+maximum temperature is taken and compared with the entered maximum absolute 
+temperature threshold of the crop. When a maximum daily temperature is greater 
+than a threshold, the diﬀerence is allocated for that day as an HSU value. Similarly, 
+the daily GDU value is calculated, based on a comparison of the average daily temperature and the entered minimum absolute temperature for crop growth. The daily 
+average is also used to calculate whether each day is suitable for crop growth and 
+optimal crop growth. When the daily average temperature is between the absolute 
+maximum and the absolute minimum of the plant, the day is assigned to calculate the 
+number of growing days. Analogously, it is determined whether the daily average is in 
+the speciﬁed optimal thresholds for the plant. 
+
+All these factors calculated for each day (HSU, GDU, growing day, optimal growing day) are then added up weekly. Weeks do not correspond to the calendar, but are 
+calculated as seven day cycles from the ﬁrst day (the ﬁrst day of the year or another 
+speciﬁed day - the beginning of the growing season). Weekly averages from all years, 
+weekly accumulation of factors for each year, average accumulation are calculated. The 
+annual sum and average of annual sum from the selected years are also calculated. Annual trends (linear regression) are also calculated for annual sums and week sums, and 
+the change of these values for selected period is detected from trend. The calculation 
+scheme can be seen in following ﬁgure.
+
+# Algorithm of calculating amounts of precipitation during the year
+Daily rainfall is obtained from hourly precipitation totals. Then weekly and monthly 
+totals are calculated. While the monthly totals correspond to the months in the calen- 
+dar, the weekly totals do not correspond to the calendar weeks, but they are seven-day 
+cycles from the ﬁrst calculated day of the year. The start and end of the calculation 
+can be the ﬁrst and last day of the year or other entered dates, such as seasonal dates.
+ 
+Rainfall accumulated weekly is then calculated for each year a then there is also 
+calculated average values of year accumulation. The accumulated values give information on the annual availability of water for crops. Average weekly rainfall is calculated 
+from weekly values and is used to provide information on the likely amount of precipitation available during each week and the trend over the years. The algorithm 
+also calculates the annual sums of precipitation, the average sum of the selected years, 
+and the coeﬃcient of the linear trend of these values. The scheme of calculation is in 
+following ﬁgure.
+
+# Algorithm of calculating amounts of evapotranspiration during the year
+The calculation is almost the same as the calculation of precipitation. Daily evapotranspiration is calculated from hourly evapotranspiration. Then weekly and monthly 
+sums are calculated. Months correspond to months in the calendar, the weeks do not 
+correspond to the calendar weeks, but they are seven-day cycles from the ﬁrst calculated day of the year. The start and end of the calculation can be the ﬁrst and last 
+day of the year or other entered dates, eg seasonal dates. 
+
+Evapotranspiration accumulated weekly is then calculated for each year a then 
+there is also calculated average value of year accumulation. The accumulated values 
+give information about the annual timing of the amount of transpired water. Average 
+weekly evapotranspiration is calculated from weekly values and is used to provide information on the likely amount of evapotranspiration available during each week and 
+the trend over the years. The algorithm also calculates the annual sum of evapotranspiration, the average of the selected years, and the coeﬃcient of the linear trend of 
+these values. The scheme of calculation is in following ﬁgure.
+
+# Algorithm of calculating changes in water storage during the year
+Hourly change in water storage is calculated from the formula: hourly precipitation 
++ hourly evapotranspiration (values of evapotranspiration are with the minus sign) - 
+hourly runoﬀ. The sum of all hours of the day is a daily change in storage. Then weekly 
+and monthly sums are calculated. Months correspond to months in the calendar, the 
+weeks do not correspond to the calendar weeks, but they are seven-day cycles from the 
+ﬁrst calculated day of the year. The start and end of the calculation can be the ﬁrst 
+and last day of the year or other entered dates, eg seasonal dates. 
+
+Change in storage accumulated weekly is then calculated for each year a then 
+there is also calculated average value of year accumulation. The accumulated values 
+give information about changes in storage during the year. Average weekly changes in 
+storage are calculated from weekly values and are used to provide information on the 
+likely amount of changes in storage during each week and the trend over the years. The 
+algorithm calculates the annual sum of changes in storage, the average of the selected 
+years, and the coeﬃcient of the linear trend of these values. The scheme of calculation 
+is in following ﬁgure. 
+
+The algorithm also calculates precipitation, evapotranspiration, and runoﬀ information. The outputs are the same as the descriptive outputs of changes in storage 
+(more information about precipitation and evapotranspiration in previous chapters).
+
+
