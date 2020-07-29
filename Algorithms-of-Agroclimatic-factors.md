@@ -24,6 +24,7 @@ from all selected years using the normal distribution. Standard deviation and me
 for the normal distribution is calculated from the frost dates of each year. Frost-free 
 period with deﬁned probability is calculated as the diﬀerence between these last/ﬁrst 
 frost dates. The scheme of the algorithm is in following ﬁgure.
+![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/1.png?raw=true)
 
 
 # Algorithm of calculating the last fall dates with required soil temperature
@@ -41,7 +42,7 @@ The last fall date with deﬁned probability is calculated from all selected yea
 the normal distribution. Standard deviation and mean for the normal distribution is 
 calculated from the last dates of each year. The scheme of the algorithm is in following 
 ﬁgure
-
+![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/2.png?raw=true)
 # Algorithm of calculating information about solar radiation during the year
 Daily solar radiation is obtained from the sum of hourly solar radiation. Subsequently, 
 weekly solar radiation is calculated from daily values. The weeks do not correspond to 
@@ -53,7 +54,7 @@ from weekly values and is used to provide information on the likely amount of ra
 available during each week and the trend over the years. The algorithm also calculates 
 the annual radiation, the average of the selected years, and the coeﬃcient of the linear 
 trend of these values. The scheme of the algorithm is in following ﬁgure.
-
+![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/3.png?raw=true)
 # Growing degree units, heat stress units, number of growing days, number of days with optimal temperatures for growing
 First, the daily temperature average and the daily temperature maximum are calculated from the hourly temperatures. To calculate the HSU, the calculated daily 
 maximum temperature is taken and compared with the entered maximum absolute 
@@ -73,7 +74,7 @@ weekly accumulation of factors for each year, average accumulation are calculate
 annual sum and average of annual sum from the selected years are also calculated. Annual trends (linear regression) are also calculated for annual sums and week sums, and 
 the change of these values for selected period is detected from trend. The calculation 
 scheme can be seen in following ﬁgure.
-
+![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/4.png?raw=true)
 # Algorithm of calculating amounts of precipitation during the year
 Daily rainfall is obtained from hourly precipitation totals. Then weekly and monthly 
 totals are calculated. While the monthly totals correspond to the months in the calen- 
@@ -87,7 +88,7 @@ from weekly values and is used to provide information on the likely amount of pr
 also calculates the annual sums of precipitation, the average sum of the selected years, 
 and the coeﬃcient of the linear trend of these values. The scheme of calculation is in 
 following ﬁgure.
-
+![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/5.png?raw=true)
 # Algorithm of calculating amounts of evapotranspiration during the year
 The calculation is almost the same as the calculation of precipitation. Daily evapotranspiration is calculated from hourly evapotranspiration. Then weekly and monthly 
 sums are calculated. Months correspond to months in the calendar, the weeks do not 
@@ -100,6 +101,7 @@ give information about the annual timing of the amount of transpired water. Aver
 weekly evapotranspiration is calculated from weekly values and is used to provide information on the likely amount of evapotranspiration available during each week and 
 the trend over the years. The algorithm also calculates the annual sum of evapotranspiration, the average of the selected years, and the coeﬃcient of the linear trend of 
 these values. The scheme of calculation is in following ﬁgure.
+![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/6.png?raw=true)
 
 # Algorithm of calculating changes in water storage during the year
 Hourly change in water storage is calculated from the formula: hourly precipitation + hourly evapotranspiration (values of evapotranspiration are with the minus sign) - 
@@ -120,5 +122,6 @@ is in following ﬁgure.
 
 The algorithm also calculates precipitation, evapotranspiration, and runoﬀ information. The outputs are the same as the descriptive outputs of changes in storage 
 (more information about precipitation and evapotranspiration in previous chapters).
+![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/7-8.png?raw=true)
 
 
