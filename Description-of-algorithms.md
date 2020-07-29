@@ -26,9 +26,7 @@ frost dates. The scheme of the algorithm is in following ﬁgure.
 
 
 # Algorithm of calculating the last fall dates with required soil temperature
-The last fall date with required soil temperature is calculated from daily average tem- 
-peratures. Either the average can be calculated from all hours of the day or the cal- 
-culation can be simpliﬁed to a lower number of hours (soil temperatures do not have 
+The last fall date with required soil temperature is calculated from daily average temperatures. Either the average can be calculated from all hours of the day or the calculation can be simpliﬁed to a lower number of hours (soil temperatures do not have 
 signiﬁcant daily variability). We ﬁnd days that are during the fall period and where the 
 daily average is above a soil temperature threshold. Subsequently, the searched date 
 of each year is the last day of these days. The fall period is set as 6 months before the 
@@ -76,8 +74,7 @@ scheme can be seen in following ﬁgure.
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/4.png?raw=true)
 # Algorithm of calculating amounts of precipitation during the year
 Daily rainfall is obtained from hourly precipitation totals. Then weekly and monthly 
-totals are calculated. While the monthly totals correspond to the months in the calen- 
-dar, the weekly totals do not correspond to the calendar weeks, but they are seven-day 
+totals are calculated. While the monthly totals correspond to the months in the calendar, the weekly totals do not correspond to the calendar weeks, but they are seven-day 
 cycles from the ﬁrst calculated day of the year. The start and end of the calculation 
 can be the ﬁrst and last day of the year or other entered dates, such as seasonal dates.
  
