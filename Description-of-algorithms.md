@@ -39,7 +39,8 @@ month of the meteorologist winter season.
 The last fall date with deﬁned probability is calculated from all selected years using 
 the normal distribution. Standard deviation and mean for the normal distribution is 
 calculated from the last dates of each year. The scheme of the algorithm is in following 
-ﬁgure
+ﬁgure.
+
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/2.png?raw=true)
 # Algorithm of calculating information about solar radiation during the year
 Daily solar radiation is obtained from the sum of hourly solar radiation. Subsequently, 
