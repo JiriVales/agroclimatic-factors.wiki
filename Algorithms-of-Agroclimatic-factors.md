@@ -25,6 +25,7 @@ for the normal distribution is calculated from the frost dates of each year. Fro
 period with deﬁned probability is calculated as the diﬀerence between these last/ﬁrst 
 frost dates. The scheme of the algorithm is in following ﬁgure.
 
+
 # Algorithm of calculating the last fall dates with required soil temperature
 The last fall date with required soil temperature is calculated from daily average tem- 
 peratures. Either the average can be calculated from all hours of the day or the cal- 
