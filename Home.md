@@ -1,1 +1,1 @@
-Welcome to the agroclimatic-factors wiki!
+Welcome to the agroclimatic-factors wiki! There are descriptions of algorithms - pieces of information from my master thesis (Agroclimatic Factors of Pilsen Region).
