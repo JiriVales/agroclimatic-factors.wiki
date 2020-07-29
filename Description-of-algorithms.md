@@ -23,6 +23,38 @@ for the normal distribution is calculated from the frost dates of each year. Fro
 period with deﬁned probability is calculated as the diﬀerence between these last/ﬁrst 
 frost dates. The scheme of the algorithm is in following ﬁgure.
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/1.png?raw=true)
+## Input 
++ Copernicus ERA5-Land hourly data from 1979 to present, variable 2m tempera- 
+ture ( NECDF ﬁles by years, selected area) 
++ Parameters of selected years: start year (integer), end year (integer). The al- 
+gorithm calculates frost-free periods and frost dates of each year between these 
+years and the probability of frost-free period and frost date from all these years. 
++ Parameters of daily hours of minimum temperatures: start hour (integer, values 
+between 0 and 23), end hour (integer, values between 0 and 23). It can be set to 
+0, 23 or changed to sunrise hours 
++ Parameters of frost day deﬁnition: a deﬁned temperature in °C (integer), for 
+example, the already mentioned 0 or -2 °C number of hours with deﬁned temper- 
+ature (integer, values between 1 and 24) 
++ Parameters of the last/ﬁrst frost date deﬁnition number of frost days in a row 
+considered as the last/ﬁrst frost date (integer, values equal to one or greater) 
++ Parameter of a probability: a deﬁned probability of the frost-free period and frost 
+dates from selected years to get results with corresponding probability (integer, 
+percent, values between 10 and 90). This probability can be obtained in the case 
+of 2 or more calculated years. 
+## Output 
+Geojson and Shapeﬁle - points with attributes: 
++ The ﬁrst frost date of each year (date) 
++ The last frost date of each year (date) 
++ The frost-free period of each year (integer, days) 
++ The ﬁrst frost date with a deﬁned probability (date) 
++ The last frost date with a deﬁned probability (date) 
++ The frost-free season with a deﬁned probability (integer, days) 
++ Number of frost days of each year (integer, days) 
++ The average number of frost days (integer, days) 
++ The trend of the ﬁrst/last frost dates 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (integer, days) 
+
 
 
 # Algorithm of calculating the last fall dates with required soil temperature
