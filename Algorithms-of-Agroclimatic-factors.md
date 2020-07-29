@@ -101,8 +101,7 @@ the trend over the years. The algorithm also calculates the annual sum of evapot
 these values. The scheme of calculation is in following ﬁgure.
 
 # Algorithm of calculating changes in water storage during the year
-Hourly change in water storage is calculated from the formula: hourly precipitation 
-+ hourly evapotranspiration (values of evapotranspiration are with the minus sign) - 
+Hourly change in water storage is calculated from the formula: hourly precipitation + hourly evapotranspiration (values of evapotranspiration are with the minus sign) - 
 hourly runoﬀ. The sum of all hours of the day is a daily change in storage. Then weekly 
 and monthly sums are calculated. Months correspond to months in the calendar, the 
 weeks do not correspond to the calendar weeks, but they are seven-day cycles from the 
