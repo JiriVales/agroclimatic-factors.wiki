@@ -1,5 +1,3 @@
-Pieces of information from my master thesis (Agroclimatic Factors of Pilsen Region).
-
 # Algorithm of calculating the frost-free period and the frost dates
 
 The minimum daily temperatures are a necessary variable for determining frost 
