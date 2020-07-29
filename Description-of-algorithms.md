@@ -72,6 +72,28 @@ calculated from the last dates of each year. The scheme of the algorithm is in f
 ﬁgure.
 
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/2.png?raw=true)
+
+## Input 
++ Copernicus ERA5-Land hourly data from 1979 to present, variable Soil temper- 
+ature level 2 (NECDF ﬁles by years, selected area)
++ Parameters of selected years: start year (integer), end year (integer). The al- 
+gorithm calculates the last fall date of each year between these years and the 
+probability of the fall date from all these years. 
++ Parameters of daily hours with soil temperatures: start hour (integer, values 
+between 0 and 23), end hour (integer, values between 0 and 23). It can be set to 
+0, 23, or limited to fewer hours if necessary. 
++ Parameter of temperature threshold for fall nitrogen application (integer, degrees 
+Celsius, recommended values: 10 or 16) 
++ Parameter of a probability: a deﬁned probability of the last fall date from selected years to get results with corresponding probability (integer, percent, values 
+between 10 and 90). This probability can be obtained in the case of 2 or more 
+calculated years. 
+## Output 
+Geojson and Shapeﬁle - points with attributes: 
++ The last fall date of each year (date) 
++ The last fall date with a deﬁned probability (date) 
++ The trend of the last fall dates 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (integer, days)
 # Algorithm of calculating information about solar radiation during the year
 Daily solar radiation is obtained from the sum of hourly solar radiation. Subsequently, 
 weekly solar radiation is calculated from daily values. The weeks do not correspond to 
@@ -84,6 +106,32 @@ available during each week and the trend over the years. The algorithm also calc
 the annual radiation, the average of the selected years, and the coeﬃcient of the linear 
 trend of these values. The scheme of the algorithm is in following ﬁgure.
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/3.png?raw=true)
+## Input 
++ Copernicus ERA5-Land hourly data from 1979 to present, variable 
++ Surface net solar radiation (NECDF ﬁles by years, selected area) 
++ Parameters of selected years: start year (integer), end year (integer). The algorithm calculates solar of each year between these years and the average of solar 
+radiation from all these years. Average can be obtained in the case of 2 or more 
+calculated years. 
++ Parameters of a selected period of the year, start date: start month (integer), 
+start day (integer), end date: end month (integer), end day (integer). Solar 
+radiation can be calculated for the whole year, growing season, or other selected 
+period. 
++ Parameter of units, oﬀered units: J*m , MJ*m , Wh, kWh 
+## Output 
+Geojson and Shapeﬁle (more ﬁles) - points with attributes: 
++ The annual sum of solar radiation of each year (decimal number) 
++ The average annual sum of solar radiation (decimal number) 
++ The trend of the annual solar radiation 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, selected units) 
++ The accumulated solar radiation weekly of each year (decimal number) 
++ The average accumulated solar radiation weekly (decimal number) 
++ The weekly solar radiation of each year (decimal number) 
++ The average weekly solar radiation (decimal number) 
++ The trend of the solar radiation of each week 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, selected units) 
+
 # Growing degree units, heat stress units, number of growing days, number of days with optimal temperatures for growing
 First, the daily temperature average and the daily temperature maximum are calculated from the hourly temperatures. To calculate the HSU, the calculated daily 
 maximum temperature is taken and compared with the entered maximum absolute 
@@ -104,6 +152,79 @@ annual sum and average of annual sum from the selected years are also calculated
 the change of these values for selected period is detected from trend. The calculation 
 scheme can be seen in following ﬁgure.
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/4.png?raw=true)
+## Input 
++ Copernicus ERA5-Land hourly data from 1979 to present, variable 2m temperature (NECDF ﬁles by years, selected area) 
++ Parameters of selected years: start year (integer), end year (integer). The algorithm calculates GDU, HSU, number of days with growing temperatures, number 
+of days with optimal growing temperatures of each year between these years and 
+average of these factors from all these years. 
++ Parameters of a selected period of the year, start date: start month (integer), 
+start day (integer), end date: end month (integer), end day (integer). These 
+factors can be calculated for the whole year, growing season, or other selected 
+period. 
++ Parameters of temperature thresholds for crop. The absolute minimum (decimal 
+number, degrees of Celsius), the optimum minimum (decimal number, degrees 
+of Celsius), the optimum maximum (decimal number, degrees of Celsius), the 
+absolute maximum (decimal number, degrees of Celsius) 
+## Output 
+Geojson and Shapeﬁle (more ﬁles) - points with attributes: 
++ The annual sum of GDU of each year (decimal number) 
++ The annual sum of HSU of each year (decimal number) 
++ The annual sum of days with growing temperatures of each year (decimal number) 
++ The annual sum of days with optimal growing temperatures of each year (decimal 
+number) 
++ The average annual sum of GDU (decimal number) 
++ The average annual sum of HSU (decimal number) 
++ The average annual sum of days with growing temperatures (decimal number) 
++ The average annual sum of days with optimal growing temperatures (decimal 
+number) 
++ The trend of the annual GDU 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, GDU units) 
++ The trend of the annual HSU 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, HSU units) 
++ The trend of the annual sum of days with growing temperatures 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, days) 
++ The trend of the annual sum of days with optimal growing temperatures 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, days) 
++ The accumulated GDU weekly of each year (decimal number) 
++ The accumulated HSU weekly of each year (decimal number) 
++ The accumulated sum of days with growing temperatures weekly of each year 
+(decimal number) 
++ The accumulated sum of days with optimal growing temperatures weekly of each 
+year (decimal number) 
++ The average accumulated GDU weekly (decimal number) 
++ The average accumulated HSU weekly (decimal number) 
++ The average accumulated sum of days with growing temperatures weekly (decimal 
+number) 
++ The average accumulated sum of days with optimal growing temperatures weekly 
+(decimal number) 
++ The weekly GDU of each year (decimal number) 
++ The weekly HSU of each year (decimal number) 
++ The weekly sum of days with growing temperatures of each year (decimal number) 
++ The weekly sum of days with optimal growing temperatures of each year (decimal 
+number) 
++ The average weekly GDU (decimal number) 
++ The average weekly HSU (decimal number) 
++ The average weekly sum of days with growing temperatures (decimal number) 
++ The average weekly sum of days with optimal growing temperatures (decimal 
+number) 
++ The trend of the GDU of each week 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, GDU units) 
+43 
++ The trend of the HSU of each week 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, HSU units) 
++ The trend of the sum of days with growing temperatures of each week 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, days) 
++ The trend of the sum of days with optimal growing temperatures of each week 
++ + Linear regression coeﬃcient (decimal number) 
++ + Change for the whole period in the trend (decimal number, days) 
+
 # Algorithm of calculating amounts of precipitation during the year
 Daily rainfall is obtained from hourly precipitation totals. Then weekly and monthly 
 totals are calculated. While the monthly totals correspond to the months in the calendar, the weekly totals do not correspond to the calendar weeks, but they are seven-day 
