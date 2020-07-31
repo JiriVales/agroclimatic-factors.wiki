@@ -2,3 +2,6 @@ Welcome to the agroclimatic-factors wiki! There are descriptions of algorithms -
 
 Look on page [Description of algorithms](https://github.com/JiriVales/agroclimatic-factors/wiki/Description-of-algorithms)
 
+[Case study in Pilsen region (created maps from calculated results,..)](https://github.com/JiriVales/agroclimatic-factors/wiki/Case-study-in-Pilsen-Region)
+
+
