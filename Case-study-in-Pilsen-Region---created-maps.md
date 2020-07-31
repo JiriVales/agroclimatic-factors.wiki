@@ -1,3 +1,4 @@
+More created maps and result in folder [Case study](https://github.com/JiriVales/agroclimatic-factors/tree/master/figures/case_study)
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/case_study/firstfrost10-19-50-0.png)
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/case_study/lastfrost10-19-50-0.png)
 ![](https://github.com/JiriVales/agroclimatic-factors/blob/master/figures/case_study/frostfreeperiod10-19-0-50.png)
